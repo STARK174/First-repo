@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<style>
+#display{
+    color: black;
+}
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f2f2f2;
+}
+.calc{
+    width: 260px;
+    margin: 100px auto;
+    padding: 15px;
+    background-color: black;
+    box-shadow: 0 0 10px purple;
+}
+input{
+    width: 96%;
+    height: 40px;
+    font-size: 25px;
+    margin-bottom: 10px;
+    text-align:right;
+    background-color: white;
+}
+button{
+    width: 57px;
+    height: 40px;
+    margin: 2px;
+    font-size: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 5px;
+}
+
+</style>
+
+<body>
+    <div class="calc">
+        <input type="text" id="display" disabled><br>
+
+        <button onclick="clr()" style="color: rgb(55, 0, 255);font-weight: bold;">AC</button>
+        <button onclick="del()"style="color: rgb(55, 0, 255);font-weight: bold;">&#8592</button>
+        <button onclick="add('%')"style="color: rgb(55, 0, 255);font-weight: bold;">%</button>
+        <button onclick="add('/')"style="color: rgb(55, 0, 255);font-weight: bold;">/</button><br>
+        <button onclick="add('7')">7</button>
+        <button onclick="add('8')">8</button>
+        <button onclick="add('9')">9</button>
+        <button onclick="add('*')"style="color: rgb(55, 0, 255);font-weight: bold;">x</button><br>
+        <button onclick="add('4')">4</button>
+        <button onclick="add('5')">5</button>
+        <button onclick="add('6')">6</button>
+        <button onclick="add('-')"style="color: rgb(55, 0, 255);font-weight: bold;">-</button><br>
+        <button onclick="add('1')">1</button>
+        <button onclick="add('2')">2</button>
+        <button onclick="add('3')">3</button>
+        <button onclick="add('+')"style="color: rgb(55, 0, 255);font-weight: bold;">+</button><br>
+        <button onclick="add('.')">.</button>
+        <button onclick="add('0')">0</button>
+        <button onclick="calc()" style="width: 120px; color:white; border:0px; background-color: blue;">=</button>
+    </div>
+    
+    <script>
+        function add(val){
+            document.getElementById("display").value+=val;
+        }
+
+        function clr(){
+            document.getElementById("display").value=" ";
+        }
+
+        function del(){
+            let x=document.getElementById("display").value;
+            document.getElementById("display").value=x.slice(0,-1);
+        }
+
+        function calc(){
+            let y=document.getElementById("display").value;
+            document.getElementById("display").value=eval(y);
+        }
+    </script>
+</body>
+</html>
